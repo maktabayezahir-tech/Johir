@@ -127,6 +127,30 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;transition:.18s}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.book-grid{max-height:360px}}
 @media(max-width:520px){.topbar{padding:13px}.brand h1{font-size:18px}.brand small{font-size:11px}.logo{width:40px;height:40px}.top-actions button{font-size:12px;padding:8px}.wrap{margin:15px auto;padding:0 10px}.welcome h2{font-size:20px}.date-pill{font-size:12px;padding:7px 11px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.book-grid{grid-template-columns:1fr}.panel{padding:13px}.customer-row{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
 @media print{body{background:#fff!important}body>*:not(#receipt){display:none!important}#receipt{display:block!important}.receipt-paper{border:0;padding:0}.receipt-paper table th,.receipt-paper table td{font-size:12px}}
+/* ===== নতুন ফিচার ===== */
+.stats.main{grid-template-columns:repeat(5,1fr)}
+.stats.main .stat:nth-child(5){background:linear-gradient(135deg,#fff3cf,#fffdf3)}
+.stat.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stat.tap:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(110,140,170,.22)}
+.stat.tap:active{transform:scale(.98)}
+.tap-hint{display:block;font-size:11px;color:#6a8a92;margin-top:5px}
+.book-bottom{flex-wrap:wrap}
+.modal-box.wide{width:min(680px,100%)}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1;padding:10px;border-radius:12px;background:#eef4f7;color:#587482;font-weight:600}
+.seg button.on{background:linear-gradient(120deg,#2fb797,#5ab9e6);color:#fff}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.mini div{background:#f1faf7;border-radius:12px;padding:9px 6px;text-align:center;font-size:12px;color:var(--muted)}
+.mini b{display:block;font-size:15px;color:var(--pd);margin-top:3px}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border:1px solid #e3f0ee;border-radius:14px;background:#fbfefd;cursor:pointer;margin-bottom:8px}
+.rrow:hover{border-color:#9edbc9;background:#f4fcf9}
+.dtable{width:100%;border-collapse:collapse}
+.dtable th{background:#eaf8f3;color:var(--pd);padding:9px;text-align:left;font-size:13px}
+.dtable td{padding:9px;border-bottom:1px solid #edf4f4}
+.dtable tr.drow{cursor:pointer}.dtable tr.drow:hover td{background:#f5fcf9}
+.msum{border-top:2px dashed #d4ebe3;margin-top:14px;padding-top:12px}
+@media(max-width:1100px){.stats.main{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.stats.main{grid-template-columns:repeat(2,1fr)}.stats.main .stat:nth-child(5){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -136,9 +160,10 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;transition:.18s}
 </div></header>
 <div class="wrap">
 <div class="welcome"><div><h2>আসসালামু আলাইকুম 👋</h2><p>আজকের বিক্রয় পরিচালনা করুন সহজে</p></div><div class="date-pill" id="today"></div></div>
-<div class="stats">
-<div class="stat"><span class="icon">💰</span><span class="label">আজকের বিক্রয়</span><strong id="todaySales">৳ ০</strong></div>
-<div class="stat"><span class="icon">🧾</span><span class="label">আজকের রশিদ</span><strong id="todayCount">০</strong></div>
+<div class="stats main">
+<div class="stat tap" onclick="openDaily()"><span class="icon">💰</span><span class="label">আজকের বিক্রয়</span><strong id="todaySales">৳ ০</strong><small class="tap-hint">তারিখ অনুযায়ী দেখুন ›</small></div>
+<div class="stat tap" onclick="openDaily()"><span class="icon">📈</span><span class="label">আজকের লাভ</span><strong id="todayProfit">৳ ০</strong><small class="tap-hint">দৈনিক লাভ দেখুন ›</small></div>
+<div class="stat tap" onclick="openReceipts('day')"><span class="icon">🧾</span><span class="label">আজকের রশিদ</span><strong id="todayCount">০</strong><small class="tap-hint">দৈনিক / মাসিক রশিদ ›</small></div>
 <div class="stat"><span class="icon">📚</span><span class="label">মোট বই</span><strong id="bookCount">০</strong></div>
 <div class="stat"><span class="icon">📦</span><span class="label">স্টকে বই</span><strong id="stockCount">০</strong></div>
 </div>
@@ -154,7 +179,7 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;transition:.18s}
 <div style="margin:12px 0" class="field"><label>জমা / পরিশোধ (৳)</label><input type="text" inputmode="decimal" autocomplete="off" id="paid" value="" placeholder="সম্পূর্ণ পরিশোধ হলে ফাঁকা রাখুন"></div>
 <button class="primary" onclick="checkout()">✓ বিক্রয় সম্পন্ন ও রশিদ</button><label class="check"><input type="checkbox" id="autoPrint" checked onchange="localStorage.setItem('mz_autoprint',this.checked?'1':'0')"> বিক্রয়ের পর রশিদ প্রিন্ট করুন</label><div class="hint">রশিদ তৈরি হলে স্টক স্বয়ংক্রিয়ভাবে কমবে।</div></section>
 </div>
-<div id="inventoryView" style="display:none" class="panel"><div class="panel-head"><h3>📦 বইয়ের তালিকা ও স্টক</h3><button class="secondary" onclick="openBookModal()">＋ বই যোগ করুন</button></div><div class="searchbox"><input id="invSearch" placeholder="বই / মাকতাবা খুঁজুন…" oninput="renderInventory()"><span>⌕</span></div><div style="overflow:auto"><table style="width:100%;border-collapse:collapse" id="inventoryTable"></table></div></div>
+<div id="inventoryView" style="display:none" class="panel"><div class="panel-head"><h3>📦 বইয়ের তালিকা ও স্টক</h3><button class="secondary" onclick="openBookModal()">＋ বই যোগ করুন</button></div><div id="invSummary"></div><div class="searchbox"><input id="invSearch" placeholder="বই / মাকতাবা খুঁজুন…" oninput="renderInventory()"><span>⌕</span></div><div style="overflow:auto"><table style="width:100%;border-collapse:collapse" id="inventoryTable"></table></div></div>
 <div id="customersView" style="display:none" class="panel"><div class="panel-head"><h3>👥 কাস্টমার তালিকা</h3><button class="secondary" onclick="openCustomerModal()">＋ কাস্টমার যোগ করুন</button></div><div class="searchbox"><input id="customerSearch" placeholder="নাম / মোবাইল দিয়ে খুঁজুন…" oninput="renderCustomerList()"><span>⌕</span></div><div class="sub" id="customerCount"></div><div id="customerList" class="book-grid" style="margin-top:12px"></div></div>
 <div id="reportView" style="display:none" class="panel"><div class="panel-head"><h3>📊 বিক্রয় রিপোর্ট</h3><button class="secondary" onclick="printReportPDF()">📄 পিডিএফ রিপোর্ট</button><button class="secondary" onclick="exportCSV()">সিএসভি ডাউনলোড</button></div><div id="reportContent"></div></div>
 </div>
@@ -174,6 +199,23 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;transition:.18s}
 <div class="modal-actions"><button class="cancel" onclick="disconnectSync()">বিচ্ছিন্ন করুন</button><button class="save" onclick="saveSyncAndRun()">সংরক্ষণ ও সিঙ্ক</button></div>
 <div class="sync-note">লিংক ও কী শুধু এই ফোনের ব্রাউজারে থাকে। GitHub-এ যায় না। ইন্টারনেট না থাকলে অ্যাপ ফোনের ডেটা দিয়েই চলবে, নেট এলে নিজে সিঙ্ক হবে। দুই ফোনে একই বই একই সময়ে বিক্রি না করাই ভালো।</div>
 </div></div>
+<div class="modal" id="dailyModal"><div class="modal-box wide"><div class="modal-head"><h3>📅 দৈনিক বিক্রয় ও লাভ</h3><button class="close" onclick="closeModalById('dailyModal')">×</button></div>
+<div class="field"><label>মাস অনুযায়ী দেখুন</label><div style="display:flex;gap:8px"><input id="dsMonth" type="month" style="flex:1;min-width:0" onchange="dsRender()"><button class="secondary" onclick="document.getElementById('dsMonth').value='';dsRender()">সব তারিখ</button></div></div>
+<div id="dsBody"></div></div></div>
+<div class="modal" id="receiptsModal"><div class="modal-box wide"><div class="modal-head"><h3>🧾 রশিদ সমূহ</h3><button class="close" onclick="closeModalById('receiptsModal')">×</button></div>
+<div class="seg"><button id="rsBtnDay" onclick="rsSetMode('day')">দৈনিক</button><button id="rsBtnMonth" onclick="rsSetMode('month')">মাসিক</button></div>
+<div class="field"><label id="rsLabel">তারিখ নির্বাচন করুন</label><input id="rsDay" type="date" onchange="rsRender()"><input id="rsMonth" type="month" onchange="rsRender()"></div>
+<div id="rsBody"></div></div></div>
+<div class="modal" id="saleDetailModal"><div class="modal-box wide"><div class="modal-head"><h3 id="sdTitle">রশিদ</h3><button class="close" onclick="closeModalById('saleDetailModal')">×</button></div>
+<div id="sdBody"></div>
+<div class="modal-actions"><button class="secondary" onclick="sdPrint()">🖨 প্রিন্ট</button><button class="secondary" onclick="sdEdit()">✏️ এডিট</button><button class="remove" onclick="sdDelete()">🗑 মুছুন</button></div></div></div>
+<div class="modal" id="saleEditModal"><div class="modal-box wide"><div class="modal-head"><h3 id="seTitle">বিক্রয় এডিট</h3><button class="close" onclick="closeModalById('saleEditModal')">×</button></div>
+<div class="form-grid"><div class="field full"><label>ক্রেতার নাম</label><input id="seCustomer" placeholder="নাম"></div><div class="field"><label>মোবাইল</label><input id="sePhone" placeholder="মোবাইল"></div><div class="field"><label>ঠিকানা</label><input id="seAddress" placeholder="ঠিকানা"></div></div>
+<div id="seItems" style="margin-top:12px"></div>
+<div class="form-grid" style="margin-top:12px"><div class="field"><label>প্যাকেট খরচ (৳)</label><input id="sePack" type="text" inputmode="decimal" autocomplete="off" oninput="seTotals()"></div><div class="field"><label>জমা (৳)</label><input id="sePaid" type="text" inputmode="decimal" autocomplete="off" placeholder="সম্পূর্ণ পরিশোধ হলে ফাঁকা" oninput="seTotals()"></div></div>
+<div class="msum" id="seTotals"></div>
+<div class="hint">বই কমালে বা বাদ দিলে স্টক আবার বেড়ে যাবে।</div>
+<div class="modal-actions"><button class="cancel" onclick="closeModalById('saleEditModal')">বাতিল</button><button class="save" onclick="saveSaleEdit()">সংরক্ষণ</button></div></div></div>
 <div id="receipt"></div><div class="toast" id="toast"></div>
 <script>
 const fmt=n=>new Intl.NumberFormat('bn-BD',{maximumFractionDigits:2}).format(Number(n||0));
@@ -212,11 +254,11 @@ function setDiscount(id,v){cart.find(x=>x.id===id).discount=Math.min(100,Math.ma
 function removeCart(id){cart=cart.filter(x=>x.id!==id);renderCart()}
 function clearCart(){cart=[];renderCart()}
 function checkout(){if(!cart.length){toast('আগে বই যোগ করুন');return}let subtotal=cart.reduce((s,c)=>s+books.find(b=>b.id===c.id).price*c.qty,0),discount=cart.reduce((s,c)=>s+books.find(b=>b.id===c.id).price*c.qty*c.discount/100,0),pack=Math.max(0,toNum(document.getElementById('pack').value)),total=subtotal-discount+pack,paid=en(document.getElementById('paid').value).trim()===''?total:Number(en(document.getElementById('paid').value).replace(/[,\s]/g,''));if(!isFinite(paid)||paid<0){toast('জমার পরিমাণ সঠিক নয়');return}if(paid>total){toast('জমা মোটের বেশি');return}for(let c of cart){let b=books.find(x=>x.id===c.id);if(c.qty>b.stock){toast('স্টকে পর্যাপ্ত বই নেই');return}}
-let sale={id:Date.now(),no:sales.reduce((m,x)=>Math.max(m,x.no||0),0)+1,date:new Date().toISOString(),customer:document.getElementById('customer').value,phone:document.getElementById('phone').value,address:document.getElementById('address').value,items:cart.map(c=>({...c,name:books.find(b=>b.id===c.id).name,publisher:books.find(b=>b.id===c.id).publisher,price:books.find(b=>b.id===c.id).price})),subtotal,discount,pack,total,paid,due:total-paid};
+let sale={id:Date.now(),no:sales.reduce((m,x)=>Math.max(m,x.no||0),0)+1,date:new Date().toISOString(),customer:document.getElementById('customer').value,phone:document.getElementById('phone').value,address:document.getElementById('address').value,items:cart.map(c=>({...c,name:books.find(b=>b.id===c.id).name,publisher:books.find(b=>b.id===c.id).publisher,price:books.find(b=>b.id===c.id).price,cost:books.find(b=>b.id===c.id).cost||0})),subtotal,discount,pack,total,paid,due:total-paid};
 cart.forEach(c=>{let b=books.find(x=>x.id===c.id);b.stock-=c.qty;touch(b)});sales.unshift(sale);persist();makeReceipt(sale);cart=[];document.getElementById('customer').value='';document.getElementById('phone').value='';document.getElementById('address').value='';document.getElementById('customerSelect').value='';document.getElementById('pack').value='০';document.getElementById('paid').value='';renderBooks();renderCustomers();updateStats();toast('বিক্রয় সম্পন্ন হয়েছে!');if(document.getElementById('autoPrint').checked)setTimeout(()=>window.print(),250)}
 function makeReceipt(s){let rows=s.items.map((i,n)=>`<tr><td>${fmt(n+1)}</td><td style="text-align:left">${esc(i.name)}</td><td>${fmt(i.qty)}</td><td>${money(i.price)}</td><td>${fmt(i.discount)}%</td><td>${money(i.price*i.qty*(1-i.discount/100))}</td></tr>`).join('');document.getElementById('receipt').innerHTML=`<div class="receipt-paper"><div class="receipt-title"><img class="receipt-logo" src="icons/emblem.png" alt=""><h2>মাকতাবায়ে জহির</h2><p>বড় মসজিদ গেইট, মেলান্দহ বাজার, জামালপুর</p><p>ক্যাশ মেমু</p></div><div class="receipt-info"><span>রশিদ নং: ${rno(s)}</span><span>তারিখ: ${dateTimeBn(s.date)}</span></div><div style="margin-bottom:10px">ক্রেতা: ${esc(s.customer||'সাধারণ ক্রেতা')}　${s.phone?'মোবাইল: '+esc(s.phone):''}${s.address?'　ঠিকানা: '+esc(s.address):''}</div><table><thead><tr><th>নং</th><th>বইয়ের নাম</th><th>পরিমাণ</th><th>মূল্য</th><th>ছাড়</th><th>মোট</th></tr></thead><tbody>${rows}</tbody></table><div class="receipt-total"><div><span>মোট মূল্য</span><span>${money(s.subtotal)}</span></div><div><span>মোট ছাড়</span><span>− ${money(s.discount)}</span></div><div><span>প্যাকেট</span><span>${money(s.pack)}</span></div><div style="font-weight:bold;border-top:1px solid #555"><span>সর্বমোট</span><span>${money(s.total)}</span></div><div><span>জমা</span><span>${money(s.paid)}</span></div><div><span>বাকি</span><span>${money(s.due)}</span></div></div><div style="display:flex;justify-content:space-between;gap:30px;margin-top:42px;margin-bottom:18px"><span>ক্রেতার স্বাক্ষর</span><span>বিক্রেতার স্বাক্ষর</span></div><div class="receipt-foot" style="margin-top:18px">আপনার কেনাকাটার জন্য ধন্যবাদ</div></div>`}
 function switchTab(tab,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('saleView').style.display=tab==='sale'?'grid':'none';document.getElementById('inventoryView').style.display=tab==='inventory'?'block':'none';document.getElementById('customersView').style.display=tab==='customers'?'block':'none';document.getElementById('reportView').style.display=tab==='report'?'block':'none';if(tab==='inventory')renderInventory();if(tab==='customers')renderCustomerList();if(tab==='report')renderReport()}
-function renderInventory(){let q=(document.getElementById('invSearch').value||'').toLowerCase();let list=books.filter(b=>(b.name+' '+b.publisher).toLowerCase().includes(q));document.getElementById('inventoryTable').innerHTML='<thead><tr><th style="padding:9px;border-bottom:1px solid #ddd">বই</th><th>মাকতাবা</th><th>দাম</th><th>স্টক</th><th>অ্যাকশন</th></tr></thead><tbody>'+list.map(b=>`<tr><td style="padding:9px;border-bottom:1px solid #eee">${esc(b.name)}</td><td>${esc(b.publisher||'')}</td><td>${money(b.price)}</td><td>${fmt(b.stock)}</td><td><button class="secondary" onclick="editBook(${b.id})">✏️ এডিট</button> <button class="secondary" onclick="editStock(${b.id})">স্টক ±</button> <button class="remove" onclick="deleteBook(${b.id})">মুছুন</button></td></tr>`).join('')+'</tbody>'}
+function renderInventory(){renderInvSummary();let q=(document.getElementById('invSearch').value||'').toLowerCase();let list=books.filter(b=>(b.name+' '+b.publisher).toLowerCase().includes(q));document.getElementById('inventoryTable').innerHTML='<thead><tr><th style="padding:9px;border-bottom:1px solid #ddd">বই</th><th>মাকতাবা</th><th>দাম</th><th>স্টক</th><th>মোট মূল্য</th><th>অ্যাকশন</th></tr></thead><tbody>'+list.map(b=>`<tr><td style="padding:9px;border-bottom:1px solid #eee">${esc(b.name)}</td><td>${esc(b.publisher||'')}</td><td>${money(b.price)}</td><td>${fmt(b.stock)}</td><td>${money(b.price*b.stock)}</td><td><button class="secondary" onclick="editBook(${b.id})">✏️ এডিট</button> <button class="secondary" onclick="editStock(${b.id})">স্টক ±</button> <button class="remove" onclick="deleteBook(${b.id})">মুছুন</button></td></tr>`).join('')+'</tbody>'}
 function editStock(id){let b=books.find(x=>x.id===id),v=prompt('নতুন স্টক সংখ্যা লিখুন',bn(b.stock));if(v===null||String(v).trim()==='')return;let n=Number(en(v).replace(/[,\s]/g,''));if(!isFinite(n)||n<0){toast('সঠিক স্টক সংখ্যা লিখুন');return}{b.stock=Math.floor(n);touch(b);persist();renderInventory();renderBooks();updateStats()}}
 function deleteBook(id){if(confirm('এই বইটি মুছবেন?')){books=books.filter(b=>b.id!==id);cart=cart.filter(x=>x.id!==id);tombs.push({t:'book',id,at:Date.now()});persist();renderInventory();renderBooks();updateStats()}}
 function openBookModal(){editingBookId=null;document.getElementById('bookModalTitle').textContent='নতুন বই যোগ করুন';['bName','bPublisher','bPrice','bCost'].forEach(id=>document.getElementById(id).value='');document.getElementById('bStock').value='০';document.getElementById('bookModal').classList.add('show')}
@@ -229,18 +271,99 @@ let editingCustomerId=null;
 function openCustomerModal(){editingCustomerId=null;document.getElementById('customerModalTitle').textContent='নতুন কাস্টমার যোগ করুন';['cName','cPhone','cAddress'].forEach(id=>document.getElementById(id).value='');document.getElementById('customerModal').classList.add('show')}
 function closeCustomerModal(){document.getElementById('customerModal').classList.remove('show')}
 function saveCustomer(){let name=document.getElementById('cName').value.trim();if(!name){toast('কাস্টমারের নাম লিখুন');return}let obj={name,phone:document.getElementById('cPhone').value.trim(),address:document.getElementById('cAddress').value.trim()};let c;if(editingCustomerId){c=customers.find(x=>x.id===editingCustomerId);Object.assign(c,obj);touch(c);toast('কাস্টমারের তথ্য আপডেট হয়েছে')}else{c={id:Date.now(),...obj,updatedAt:Date.now()};customers.push(c);toast('কাস্টমার যোগ হয়েছে')}persist();renderCustomers();renderCustomerList();document.getElementById('customerSelect').value=String(c.id);selectCustomer(String(c.id));closeCustomerModal();editingCustomerId=null}
-function renderCustomerList(){let q=(document.getElementById('customerSearch')?.value||'').trim().toLowerCase();let list=customers.filter(c=>(c.name+' '+(c.phone||'')+' '+(c.address||'')).toLowerCase().includes(q));document.getElementById('customerCount').textContent=fmt(list.length)+' জন কাস্টমার';document.getElementById('customerList').innerHTML=list.map(c=>`<div class="book"><div class="book-title">👤 ${esc(c.name)}</div><div class="book-meta">📞 ${esc(c.phone||'নম্বর নেই')}<br>📍 ${esc(c.address||'ঠিকানা নেই')}</div><div class="book-bottom"><button class="add" onclick="openCustomerForSale(${c.id})">কাস্টমার দেখুন</button><button class="secondary" onclick="editCustomer(${c.id})">✏️ এডিট</button></div></div>`).join('')||'<div class="cart-empty">কাস্টমার পাওয়া যায়নি।</div>'}
+function renderCustomerList(){let q=(document.getElementById('customerSearch')?.value||'').trim().toLowerCase();let list=customers.filter(c=>(c.name+' '+(c.phone||'')+' '+(c.address||'')).toLowerCase().includes(q));document.getElementById('customerCount').textContent=fmt(list.length)+' জন কাস্টমার';document.getElementById('customerList').innerHTML=list.map(c=>`<div class="book"><div class="book-title">👤 ${esc(c.name)}</div><div class="book-meta">📞 ${esc(c.phone||'নম্বর নেই')}<br>📍 ${esc(c.address||'ঠিকানা নেই')}</div><div class="book-bottom"><button class="add" onclick="openCustomerForSale(${c.id})">কাস্টমার দেখুন</button><button class="secondary" onclick="editCustomer(${c.id})">✏️ এডিট</button><button class="remove" onclick="deleteCustomer(${c.id})">🗑 মুছুন</button></div></div>`).join('')||'<div class="cart-empty">কাস্টমার পাওয়া যায়নি।</div>'}
 function openCustomerForSale(id){let c=customers.find(x=>x.id===id);if(!c)return;let saleTab=document.querySelector('.tab[onclick*="switchTab(\'sale\'"]');switchTab('sale',saleTab);document.getElementById('customerSelect').value=String(id);selectCustomer(String(id));document.getElementById('search').value='';renderBooks();toast('কাস্টমার নির্বাচিত—এখন কিতাব যোগ করুন')}
 function editCustomer(id){let c=customers.find(x=>x.id===id);if(!c)return;editingCustomerId=id;document.getElementById('customerModalTitle').textContent='কাস্টমারের তথ্য সম্পাদনা';document.getElementById('cName').value=c.name;document.getElementById('cPhone').value=c.phone||'';document.getElementById('cAddress').value=c.address||'';document.getElementById('customerModal').classList.add('show')}
 function selectCustomer(id){let c=customers.find(x=>String(x.id)===String(id));document.getElementById('customer').value=c?.name||'';document.getElementById('phone').value=c?.phone||'';document.getElementById('address').value=c?.address||''}
 
-function updateStats(){let d=new Date().toDateString(),tod=sales.filter(s=>new Date(s.date).toDateString()===d);document.getElementById('todaySales').textContent=money(tod.reduce((a,s)=>a+s.total,0));document.getElementById('todayCount').textContent=fmt(tod.length);document.getElementById('bookCount').textContent=fmt(books.length);document.getElementById('stockCount').textContent=fmt(books.reduce((a,b)=>a+b.stock,0))}
-function renderReport(){let all=sales,tot=all.reduce((a,s)=>a+s.total,0),due=all.reduce((a,s)=>a+s.due,0);document.getElementById('reportContent').innerHTML=`<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><span class="label">মোট বিক্রয়</span><strong>${money(tot)}</strong></div><div class="stat"><span class="label">বিক্রয় রশিদ</span><strong>${fmt(all.length)}</strong></div><div class="stat"><span class="label">মোট বাকি</span><strong>${money(due)}</strong></div></div><div style="overflow:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="padding:8px;border-bottom:1px solid #ddd">তারিখ</th><th>রশিদ</th><th>ক্রেতা</th><th>মোট</th><th>জমা</th><th>বাকি</th></tr></thead><tbody>${all.map(s=>`<tr><td style="padding:8px;border-bottom:1px solid #eee">${new Date(s.date).toLocaleDateString('bn-BD')}</td><td>${rno(s)}</td><td>${esc(s.customer||'সাধারণ')}</td><td>${money(s.total)}</td><td>${money(s.paid)}</td><td>${money(s.due)}</td></tr>`).join('')||'<tr><td colspan="6" style="padding:20px;text-align:center">এখনো বিক্রয় নেই</td></tr>'}</tbody></table></div>`}
+function updateStats(){let d=new Date().toDateString(),tod=sales.filter(s=>new Date(s.date).toDateString()===d);document.getElementById('todaySales').textContent=money(tod.reduce((a,s)=>a+s.total,0));document.getElementById('todayCount').textContent=fmt(tod.length);document.getElementById('todayProfit').innerHTML=profitHTML(sumBy(tod,saleProfit));document.getElementById('bookCount').textContent=fmt(books.length);document.getElementById('stockCount').textContent=fmt(books.reduce((a,b)=>a+b.stock,0))}
+function renderReport(){let all=sales,tot=all.reduce((a,s)=>a+s.total,0),due=all.reduce((a,s)=>a+s.due,0);document.getElementById('reportContent').innerHTML=`<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><span class="label">মোট বিক্রয়</span><strong>${money(tot)}</strong></div><div class="stat"><span class="label">বিক্রয় রশিদ</span><strong>${fmt(all.length)}</strong></div><div class="stat"><span class="label">মোট বাকি</span><strong>${money(due)}</strong></div></div><div style="overflow:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="padding:8px;border-bottom:1px solid #ddd">তারিখ</th><th>রশিদ</th><th>ক্রেতা</th><th>মোট</th><th>জমা</th><th>বাকি</th><th>অ্যাকশন</th></tr></thead><tbody>${all.map(s=>`<tr style="cursor:pointer" onclick="openSale(${s.id})"><td style="padding:8px;border-bottom:1px solid #eee">${new Date(s.date).toLocaleDateString('bn-BD')}</td><td>${rno(s)}</td><td>${esc(s.customer||'সাধারণ')}</td><td>${money(s.total)}</td><td>${money(s.paid)}</td><td>${money(s.due)}</td><td style="white-space:nowrap" onclick="event.stopPropagation()"><button class="secondary" onclick="openSaleEdit(${s.id})">✏️</button> <button class="remove" onclick="deleteSale(${s.id})">🗑</button></td></tr>`).join('')||'<tr><td colspan="7" style="padding:20px;text-align:center">এখনো বিক্রয় নেই</td></tr>'}</tbody></table></div>`}
 function printReportPDF(){let all=sales,tot=all.reduce((a,s)=>a+s.total,0),paid=all.reduce((a,s)=>a+s.paid,0),due=all.reduce((a,s)=>a+s.due,0);let rows=all.map(s=>`<tr><td>${new Date(s.date).toLocaleDateString('bn-BD')}</td><td>${rno(s)}</td><td>${esc(s.customer||'সাধারণ ক্রেতা')}</td><td>${esc(s.phone||'')}</td><td>${money(s.total)}</td><td>${money(s.paid)}</td><td>${money(s.due)}</td></tr>`).join('');document.getElementById('receipt').innerHTML=`<div class='receipt-paper'><div class='receipt-title'><h2>মাকতাবায়ে জহির</h2><p>বিক্রয় রিপোর্ট</p><p>প্রস্তুতের তারিখ: ${dateBangla()}</p></div><div class='receipt-total' style='width:100%'><div><b>মোট বিক্রয়</b><b>${money(tot)}</b></div><div><b>মোট জমা</b><b>${money(paid)}</b></div><div><b>মোট বাকি</b><b>${money(due)}</b></div><div><b>মোট রশিদ</b><b>${fmt(all.length)}</b></div></div><table><thead><tr><th>তারিখ</th><th>রশিদ</th><th>কাস্টমার</th><th>মোবাইল</th><th>বিক্রয়</th><th>জমা</th><th>বাকি</th></tr></thead><tbody>${rows||'<tr><td colspan=7>এখনো বিক্রয় নেই</td></tr>'}</tbody></table></div>`;setTimeout(()=>window.print(),200)}
 function exportCSV(){let rows=[['তারিখ','রশিদ','ক্রেতা','মোট','জমা','বাকি'],...sales.map(s=>[new Date(s.date).toLocaleDateString('bn-BD'),s.no||s.id,s.customer,s.total,s.paid,s.due])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='বিক্রয়-রিপোর্ট.csv';a.click()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 function numberWordsBn(n){return fmt(n)}
+
+/* ===== রশিদ, দৈনিক বিক্রয়, লাভ, বিক্রয় এডিট/ডিলেট ===== */
+const pad2=n=>String(n).padStart(2,'0');
+const dkey=x=>{let d=new Date(x);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+const mkey=x=>dkey(x).slice(0,7);
+const dLabel=k=>{let p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const dShort=k=>{let p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'})};
+const mLabel=k=>{let p=k.split('-').map(Number);return new Date(p[0],p[1]-1,1).toLocaleDateString('bn-BD',{month:'long',year:'numeric'})};
+const sumBy=(l,f)=>l.reduce((a,x)=>a+f(x),0);
+const saleProfit=s=>sumBy(s.items||[],i=>{let c=i.cost!=null?i.cost:((books.find(b=>b.id===i.id)||{}).cost||0);return (i.price*(1-(i.discount||0)/100)-c)*i.qty});
+const profitHTML=n=>`<span style="color:${n<0?'#d6456b':'#0e7560'}">${n<0?'− ':''}${money(Math.abs(n))}</span>`;
+const showModal=id=>document.getElementById(id).classList.add('show');
+const closeModalById=id=>document.getElementById(id).classList.remove('show');
+const modalOpen=id=>document.getElementById(id).classList.contains('show');
+const sortedSales=l=>[...l].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+const $=id=>document.getElementById(id);
+
+function saleRow(s,showDate){let d=new Date(s.date);return `<div class="rrow" onclick="openSale(${s.id})"><div><b>রশিদ #${rno(s)}</b> · ${esc(s.customer||'সাধারণ ক্রেতা')}<div class="sub">${showDate?d.toLocaleDateString('bn-BD',{day:'numeric',month:'long'})+', ':''}${timeBn(d)} · ${fmt(sumBy(s.items||[],i=>i.qty))}টি বই</div></div><div style="text-align:right"><b style="color:var(--pd)">${money(s.total)}</b>${s.due>0?`<div class="sub" style="color:#d6456b">বাকি ${money(s.due)}</div>`:''}</div></div>`}
+
+/* --- দৈনিক / মাসিক রশিদ --- */
+let rsMode='day';
+function openReceipts(mode,val){rsMode=mode==='month'?'month':'day';$('rsDay').value=(rsMode==='day'&&val)?val:dkey(Date.now());$('rsMonth').value=(rsMode==='month'&&val)?val:mkey(Date.now());rsRender();showModal('receiptsModal')}
+function rsSetMode(m){rsMode=m;rsRender()}
+function rsRender(){let day=rsMode==='day';$('rsBtnDay').classList.toggle('on',day);$('rsBtnMonth').classList.toggle('on',!day);$('rsDay').style.display=day?'':'none';$('rsMonth').style.display=day?'none':'';$('rsLabel').textContent=day?'তারিখ নির্বাচন করুন':'মাস নির্বাচন করুন';
+let key=$(day?'rsDay':'rsMonth').value,list=key?sortedSales(sales.filter(s=>(day?dkey(s.date):mkey(s.date))===key)):[];
+let tot=sumBy(list,s=>s.total),paid=sumBy(list,s=>s.paid),due=sumBy(list,s=>s.due),profit=sumBy(list,saleProfit);
+$('rsBody').innerHTML=`<div class="sub" style="margin-top:12px">${key?(day?dLabel(key):mLabel(key)):'তারিখ নির্বাচন করুন'}</div><div class="mini"><div>রশিদ<b>${fmt(list.length)}</b></div><div>মোট বিক্রয়<b>${money(tot)}</b></div><div>লাভ<b>${profitHTML(profit)}</b></div></div>`+(list.length?`<div class="sub" style="margin-bottom:10px">জমা ${money(paid)} · বাকি ${money(due)}</div>`+list.map(s=>saleRow(s,!day)).join(''):'<div class="cart-empty">এই সময়ে কোনো রশিদ নেই</div>')}
+
+/* --- তারিখ অনুযায়ী দৈনিক বিক্রয় ও লাভ --- */
+function openDaily(){$('dsMonth').value=mkey(Date.now());dsRender();showModal('dailyModal')}
+function dsRender(){let m=$('dsMonth').value,g={};sales.forEach(s=>{let k=dkey(s.date);if(m&&k.slice(0,7)!==m)return;(g[k]=g[k]||[]).push(s)});
+let keys=Object.keys(g).sort().reverse(),all=keys.reduce((a,k)=>a.concat(g[k]),[]),today=dkey(Date.now());
+$('dsBody').innerHTML=`<div class="mini"><div>দিন<b>${fmt(keys.length)}</b></div><div>মোট বিক্রয়<b>${money(sumBy(all,s=>s.total))}</b></div><div>মোট লাভ<b>${profitHTML(sumBy(all,saleProfit))}</b></div></div>`+(keys.length?`<div style="overflow:auto"><table class="dtable"><thead><tr><th>তারিখ</th><th>রশিদ</th><th>বিক্রয়</th><th>লাভ</th></tr></thead><tbody>${keys.map(k=>`<tr class="drow" onclick="openReceipts('day','${k}')"><td>${esc(dShort(k))}${k===today?' <b style="color:var(--pd)">(আজ)</b>':''}</td><td>${fmt(g[k].length)}</td><td>${money(sumBy(g[k],s=>s.total))}</td><td>${profitHTML(sumBy(g[k],saleProfit))}</td></tr>`).join('')}</tbody></table></div><div class="hint">কোনো তারিখে ট্যাপ করলে সেই দিনের রশিদ দেখা যাবে।</div>`:'<div class="cart-empty">এই সময়ে কোনো বিক্রয় নেই</div>')+`<div class="sync-note">লাভ = (বিক্রয় মূল্য − ছাড় − ক্রয় মূল্য) × পরিমাণ। প্যাকেট খরচ লাভে ধরা হয়নি। বইয়ে ক্রয় মূল্য না দেওয়া থাকলে ০ ধরা হয়, তাই লাভ বেশি দেখাবে।</div>`}
+
+/* --- রশিদের বিস্তারিত --- */
+let sdId=null;
+function openSale(id){sdId=id;sdRender();showModal('saleDetailModal')}
+function sdRender(){let s=sales.find(x=>x.id===sdId);if(!s){closeModalById('saleDetailModal');return}
+$('sdTitle').textContent='রশিদ নং '+rno(s);
+$('sdBody').innerHTML=`<div class="sub">${dateTimeBn(s.date)}</div><div style="margin:8px 0">👤 ${esc(s.customer||'সাধারণ ক্রেতা')}${s.phone?' · 📞 '+esc(s.phone):''}${s.address?'<br>📍 '+esc(s.address):''}</div><div style="overflow:auto"><table class="dtable"><thead><tr><th>বই</th><th>পরিমাণ</th><th>মূল্য</th><th>ছাড়</th><th>মোট</th></tr></thead><tbody>${(s.items||[]).map(i=>`<tr><td>${esc(i.name)}</td><td>${fmt(i.qty)}</td><td>${money(i.price)}</td><td>${fmt(i.discount||0)}%</td><td>${money(i.price*i.qty*(1-(i.discount||0)/100))}</td></tr>`).join('')}</tbody></table></div><div class="msum"><div class="sumrow"><span>মোট মূল্য</span><strong>${money(s.subtotal)}</strong></div><div class="sumrow"><span>মোট ছাড়</span><strong>− ${money(s.discount)}</strong></div><div class="sumrow"><span>প্যাকেট</span><strong>${money(s.pack)}</strong></div><div class="sumrow total"><span>সর্বমোট</span><strong>${money(s.total)}</strong></div><div class="sumrow"><span>জমা</span><strong>${money(s.paid)}</strong></div><div class="sumrow"><span>বাকি</span><strong>${money(s.due)}</strong></div><div class="sumrow"><span>এই রশিদে লাভ</span><strong>${profitHTML(saleProfit(s))}</strong></div></div>`}
+function sdPrint(){let s=sales.find(x=>x.id===sdId);if(!s)return;makeReceipt(s);setTimeout(()=>window.print(),200)}
+function sdEdit(){openSaleEdit(sdId)}
+function sdDelete(){deleteSale(sdId)}
+
+/* --- বিক্রয় এডিট --- */
+let seId=null,seWork=[];
+function openSaleEdit(id){let s=sales.find(x=>x.id===id);if(!s)return;seId=id;
+seWork=(s.items||[]).map(i=>{let b=books.find(x=>x.id===i.id);return{id:i.id,name:i.name,price:i.price,qty:i.qty,discount:i.discount||0,max:(b?b.stock:0)+i.qty}});
+$('seTitle').textContent='রশিদ নং '+rno(s)+' — এডিট';
+$('seCustomer').value=s.customer||'';$('sePhone').value=s.phone||'';$('seAddress').value=s.address||'';
+$('sePack').value=bn(s.pack||0);$('sePaid').value=s.due>0?bn(s.paid):'';
+seRender();showModal('saleEditModal')}
+function seRender(){$('seItems').innerHTML=seWork.map((w,i)=>`<div class="cart-item" style="margin-bottom:9px"><div class="cart-top"><div class="cart-name">${esc(w.name)}<div class="sub">${money(w.price)} / টি · সর্বোচ্চ ${fmt(w.max)}টি</div></div><button class="remove" onclick="seRemove(${i})">×</button></div><div class="cart-controls"><div class="qty"><button onclick="seQty(${i},-1)">−</button><input value="${bn(w.qty)}" type="text" inputmode="numeric" autocomplete="off" onchange="seSetQty(${i},this.value)"><button onclick="seQty(${i},1)">+</button></div><label class="discount">ছাড় % <input type="text" inputmode="decimal" autocomplete="off" value="${bn(w.discount)}" onchange="seSetDisc(${i},this.value)"></label><span style="margin-left:auto;font-weight:700">${money(w.price*w.qty*(1-w.discount/100))}</span></div></div>`).join('')||'<div class="cart-empty">সব বই বাদ দেওয়া হয়েছে।<br>পুরো রশিদ মুছতে চাইলে বাতিল করে “মুছুন” চাপুন।</div>';seTotals()}
+function seQty(i,d){let w=seWork[i];w.qty=Math.min(w.max,Math.max(1,w.qty+d));seRender()}
+function seSetQty(i,v){let w=seWork[i];w.qty=Math.min(w.max,Math.max(1,parseInt(en(v))||1));seRender()}
+function seSetDisc(i,v){seWork[i].discount=Math.min(100,Math.max(0,toNum(v)));seRender()}
+function seRemove(i){seWork.splice(i,1);seRender()}
+function seCalc(){let subtotal=sumBy(seWork,w=>w.price*w.qty),discount=sumBy(seWork,w=>w.price*w.qty*w.discount/100),pack=Math.max(0,toNum($('sePack').value)),total=subtotal-discount+pack,raw=en($('sePaid').value).trim(),paid=raw===''?total:Number(raw.replace(/[,\s]/g,''));return{subtotal,discount,pack,total,paid}}
+function seTotals(){let c=seCalc(),ok=isFinite(c.paid)&&c.paid>=0;$('seTotals').innerHTML=`<div class="sumrow"><span>মোট মূল্য</span><strong>${money(c.subtotal)}</strong></div><div class="sumrow"><span>মোট ছাড়</span><strong>− ${money(c.discount)}</strong></div><div class="sumrow"><span>প্যাকেট</span><strong>${money(c.pack)}</strong></div><div class="sumrow total"><span>সর্বমোট</span><strong>${money(c.total)}</strong></div><div class="sumrow"><span>জমা</span><strong>${ok?money(c.paid):'—'}</strong></div><div class="sumrow"><span>বাকি</span><strong>${ok?money(Math.max(0,c.total-c.paid)):'—'}</strong></div>`}
+function saveSaleEdit(){let s=sales.find(x=>x.id===seId);if(!s)return;if(!seWork.length){toast('অন্তত একটি বই রাখুন');return}
+let c=seCalc();if(!isFinite(c.paid)||c.paid<0){toast('জমার পরিমাণ সঠিক নয়');return}if(c.paid>c.total+0.0001){toast('জমা মোটের বেশি');return}
+s.items.forEach(oi=>{let w=seWork.find(x=>x.id===oi.id),nq=w?w.qty:0,b=books.find(x=>x.id===oi.id);if(b){b.stock+=oi.qty-nq;touch(b)}});
+s.items=seWork.map(w=>{let oi=s.items.find(x=>x.id===w.id);return{...oi,qty:w.qty,discount:w.discount}});
+Object.assign(s,{customer:$('seCustomer').value.trim(),phone:$('sePhone').value.trim(),address:$('seAddress').value.trim(),subtotal:c.subtotal,discount:c.discount,pack:c.pack,total:c.total,paid:c.paid,due:c.total-c.paid});
+touch(s);persist();closeModalById('saleEditModal');refreshSalesUI();toast('বিক্রয় আপডেট হয়েছে')}
+
+/* --- বিক্রয় ডিলেট --- */
+function deleteSale(id){let s=sales.find(x=>x.id===id);if(!s)return;if(!confirm('রশিদ নং '+rno(s)+' মুছবেন? বইগুলো আবার স্টকে ফিরে যাবে।'))return;
+(s.items||[]).forEach(i=>{let b=books.find(x=>x.id===i.id);if(b){b.stock+=i.qty;touch(b)}});
+sales=sales.filter(x=>x.id!==id);tombs.push({t:'sale',id,at:Date.now()});persist();refreshSalesUI();toast('বিক্রয় মুছে ফেলা হয়েছে')}
+function refreshSalesUI(){updateStats();renderReport();renderBooks();renderInventory();if(modalOpen('receiptsModal'))rsRender();if(modalOpen('dailyModal'))dsRender();if(modalOpen('saleDetailModal'))sdRender()}
+
+/* --- কাস্টমার ডিলেট --- */
+function deleteCustomer(id){let c=customers.find(x=>x.id===id);if(!c)return;if(!confirm('"'+c.name+'" কে মুছবেন? আগের বিক্রয় রশিদ ঠিকই থাকবে।'))return;
+let wasSel=String($('customerSelect').value)===String(id);
+customers=customers.filter(x=>x.id!==id);tombs.push({t:'customer',id,at:Date.now()});persist();
+renderCustomers();renderCustomerList();if(wasSel){$('customerSelect').value='';selectCustomer('')}toast('কাস্টমার মুছে ফেলা হয়েছে')}
+
+/* --- সকল পণ্যের মোট মূল্য --- */
+function renderInvSummary(){let el=$('invSummary');if(!el)return;let sv=sumBy(books,b=>b.price*b.stock),cv=sumBy(books,b=>(b.cost||0)*b.stock),miss=books.filter(b=>!b.cost).length;
+el.innerHTML=`<div class="stats"><div class="stat"><span class="icon">📚</span><span class="label">মোট পণ্য (বই)</span><strong>${fmt(books.length)}</strong></div><div class="stat"><span class="icon">📦</span><span class="label">মোট স্টক</span><strong>${fmt(sumBy(books,b=>b.stock))}</strong></div><div class="stat"><span class="icon">💰</span><span class="label">বিক্রয় মূল্যে মোট</span><strong>${money(sv)}</strong></div><div class="stat"><span class="icon">🏷️</span><span class="label">ক্রয় মূল্যে মোট</span><strong>${money(cv)}</strong></div></div>`+(miss?`<div class="hint" style="margin:-6px 0 12px">${fmt(miss)}টি বইয়ের ক্রয় মূল্য দেওয়া নেই — সেগুলো ক্রয় মূল্যের হিসাবে ০ ধরা হয়েছে।</div>`:'')}
 
 /* ===== গুগল শিট সিঙ্ক ===== */
 const URL_RE=/^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+\/|macros\/)s\/[^\/]+\/exec$/;
@@ -257,7 +380,7 @@ const snapshot=()=>({app:'maktabaye-zahir',v:2,books,sales,customers,tombs});
 const sig=x=>JSON.stringify([x.books,x.sales,x.customers,x.tombs]);
 function mergeTombs(a,b){let m=new Map();[...a,...b].forEach(x=>{let k=x.t+':'+x.id,o=m.get(k);if(!o||x.at>o.at)m.set(k,x)});return[...m.values()]}
 function mergeLists(local,remote,kind,dropSamples){let m=new Map();remote.forEach(r=>m.set(r.id,r));local.forEach(l=>{let r=m.get(l.id);if(!r){if(!(dropSamples&&l.sample))m.set(l.id,l)}else if((l.updatedAt||0)>(r.updatedAt||0))m.set(l.id,l)});let dead=new Map(tombs.filter(x=>x.t===kind).map(x=>[x.id,x.at]));return[...m.values()].filter(x=>!(dead.has(x.id)&&dead.get(x.id)>=(x.updatedAt||0)))}
-function mergeSales(local,remote){let m=new Map();remote.forEach(r=>m.set(r.id,r));local.forEach(l=>{if(!m.has(l.id))m.set(l.id,l)});return[...m.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.id-a.id)}
+function mergeSales(local,remote){let m=new Map();remote.forEach(r=>m.set(r.id,r));local.forEach(l=>{let r=m.get(l.id);if(!r||(l.updatedAt||0)>(r.updatedAt||0))m.set(l.id,l)});let dead=new Map(tombs.filter(x=>x.t==='sale').map(x=>[x.id,x.at]));return[...m.values()].filter(x=>!(dead.has(x.id)&&dead.get(x.id)>=(x.updatedAt||0))).sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.id-a.id)}
 function refreshAll(){renderBooks();renderCustomers();renderCustomerList();renderInventory();renderReport();updateStats()}
 function applyRemote(r,ver){let b0=sig(snapshot()),drop=ver>0&&!sync.last;tombs=mergeTombs(tombs,Array.isArray(r.tombs)?r.tombs:[]);books=mergeLists(books,r.books||[],'book',drop);customers=mergeLists(customers,r.customers||[],'customer',false);sales=mergeSales(sales,r.sales||[]);cart=cart.filter(c=>books.some(b=>b.id===c.id&&b.stock>0));cart.forEach(c=>{let b=books.find(x=>x.id===c.id);if(c.qty>b.stock)c.qty=b.stock});persist(true);if(sig(snapshot())!==b0)refreshAll()}
 async function syncNow(manual){
