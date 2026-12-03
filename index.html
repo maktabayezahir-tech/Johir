@@ -151,35 +151,36 @@ button,input,select{font:inherit}button{cursor:pointer;border:0;transition:.18s}
 .msum{border-top:2px dashed #d4ebe3;margin-top:14px;padding-top:12px}
 @media(max-width:1100px){.stats.main{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){.stats.main{grid-template-columns:repeat(2,1fr)}.stats.main .stat:nth-child(5){grid-column:1/-1}}
-/* ===== রশিদ ও PDF প্রিন্ট (A4, বড় ও স্পষ্ট লেখা) ===== */
+/* ===== রশিদ ও PDF প্রিন্ট (A4, স্বাভাবিক ও স্পষ্ট লেখা) ===== */
 @page{size:A4;margin:12mm 12mm 14mm}
-.receipt-cust{display:flex;flex-wrap:wrap;gap:4px 26px;margin-bottom:12px}
-.receipt-sign{display:flex;justify-content:space-between;gap:30px;margin:56px 0 22px}
+@page:first{margin-top:5mm}
+.receipt-cust{display:flex;flex-wrap:wrap;gap:3px 22px;margin-bottom:10px}
+.receipt-sign{display:flex;justify-content:space-between;gap:30px;margin:40px 0 16px}
 .receipt-total .gt{font-weight:800;border-top:2px solid #222}
 .receipt-total .due{font-weight:800}
 @media print{
 html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body>*:not(#receipt){display:none!important}
 #receipt{display:block!important;position:static!important}
-.receipt-paper{max-width:none;width:100%;margin:0;border:0;padding:0;font-size:18px;line-height:1.55;color:#000}
-.receipt-title{padding-bottom:14px;border-bottom:3px solid #222}
-.receipt-logo{width:100px;height:100px;margin-bottom:6px}
-.receipt-title h2{font-size:36px;margin:2px 0 8px;font-weight:800}
-.receipt-title p{font-size:19px;margin:3px 0}
-.receipt-info{font-size:19px;font-weight:700;margin:16px 0 10px}
-.receipt-cust{font-size:19px}
+.receipt-paper{max-width:none;width:100%;margin:0;border:0;padding:0;font-size:14.5px;line-height:1.45;color:#000}
+.receipt-title{padding-bottom:10px;border-bottom:2.5px solid #222}
+.receipt-logo{width:76px;height:76px;margin-bottom:2px}
+.receipt-title h2{font-size:28px;margin:0 0 4px;font-weight:800}
+.receipt-title p{font-size:15px;margin:2px 0}
+.receipt-info{font-size:15px;font-weight:700;margin:12px 0 8px}
+.receipt-cust{font-size:15px}
 .receipt-paper table{table-layout:auto}
-.receipt-paper table th,.receipt-paper table td{font-size:18px;padding:10px 8px;border:1.6px solid #222}
+.receipt-paper table th,.receipt-paper table td{font-size:14.5px;padding:6px 6px;border:1.2px solid #222}
 .receipt-paper th{background:#e6ecee!important;font-weight:800}
-.receipt-paper th:first-child,.receipt-paper td:first-child{width:52px}
+.receipt-paper th:first-child,.receipt-paper td:first-child{width:42px}
 .receipt-paper td.nm{text-align:left;word-break:break-word}
-.receipt-paper table.rep th,.receipt-paper table.rep td{font-size:15.5px;padding:7px 5px}
-.receipt-paper table.rep{margin-top:14px}
+.receipt-paper table.rep{margin-top:12px}
+.receipt-paper table.rep th,.receipt-paper table.rep td{font-size:13.5px;padding:5px 4px}
 .receipt-paper table.rep th:first-child,.receipt-paper table.rep td:first-child{width:auto}
-.receipt-total{width:390px;font-size:20px;margin-top:14px}
-.receipt-total div{padding:6px 8px}
-.receipt-sign{font-size:19px}
-.receipt-foot{font-size:19px;font-weight:700;padding-top:12px}
+.receipt-total{width:330px;font-size:15.5px;margin-top:10px}
+.receipt-total div{padding:4px 6px}
+.receipt-sign{font-size:15px}
+.receipt-foot{font-size:15px;font-weight:700;padding-top:10px}
 thead{display:table-header-group}
 tr{break-inside:avoid;page-break-inside:avoid}
 .receipt-total,.receipt-sign,.receipt-foot{break-inside:avoid;page-break-inside:avoid}
@@ -207,7 +208,7 @@ tr{break-inside:avoid;page-break-inside:avoid}
 <div class="book-grid" id="books"></div></section>
 <section class="panel"><div class="panel-head"><h3>🛍️ বিক্রয় তালিকা</h3><button class="secondary" onclick="clearCart()">সব মুছুন</button></div>
 <div id="cart"></div>
-<div class="panel-head" style="margin-top:12px"><h3>👤 কাস্টমার</h3><button class="secondary" onclick="openCustomerModal()">＋ কাস্টমার যোগ করুন</button></div><div class="field"><label>আগের কাস্টমার নির্বাচন</label><select id="customerSelect" onchange="selectCustomer(this.value)"><option value="">সাধারণ ক্রেতা / নতুন ক্রেতা</option></select></div><div class="customer-row"><div class="field"><label>ক্রেতার নাম</label><input id="customer" placeholder="নাম (ঐচ্ছিক)" oninput="renderCart()"></div><div class="field"><label>মোবাইল</label><input id="phone" placeholder="মোবাইল (ঐচ্ছিক)" oninput="renderCart()"></div></div><div class="field"><label>ঠিকানা</label><input id="address" placeholder="কাস্টমারের ঠিকানা"></div>
+<div class="panel-head" style="margin-top:12px"><h3>👤 কাস্টমার</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="secondary" onclick="openDueModal(document.getElementById('customerSelect').value)">💸 বাকি</button><button class="secondary" onclick="openCustomerModal()">＋ কাস্টমার যোগ করুন</button></div></div><div class="field"><label>আগের কাস্টমার নির্বাচন</label><select id="customerSelect" onchange="selectCustomer(this.value)"><option value="">সাধারণ ক্রেতা / নতুন ক্রেতা</option></select></div><div class="customer-row"><div class="field"><label>ক্রেতার নাম</label><input id="customer" placeholder="নাম (ঐচ্ছিক)" oninput="renderCart()"></div><div class="field"><label>মোবাইল</label><input id="phone" placeholder="মোবাইল (ঐচ্ছিক)" oninput="renderCart()"></div></div><div class="field"><label>ঠিকানা</label><input id="address" placeholder="কাস্টমারের ঠিকানা"></div>
 <div class="field"><label>প্যাকেট খরচ (৳)</label><input type="text" inputmode="decimal" autocomplete="off" id="pack" value="০" oninput="renderCart()"></div>
 <div style="margin:12px 0" class="field"><label>জমা / পরিশোধ (৳)</label><input type="text" inputmode="decimal" autocomplete="off" id="paid" value="" placeholder="সম্পূর্ণ পরিশোধ হলে ফাঁকা রাখুন"></div>
 <button class="primary" onclick="checkout()">✓ বিক্রয় সম্পন্ন ও রশিদ</button><label class="check"><input type="checkbox" id="autoPrint" checked onchange="localStorage.setItem('mz_autoprint',this.checked?'1':'0')"> বিক্রয়ের পর রশিদ প্রিন্ট করুন</label><div class="hint">রশিদ তৈরি হলে স্টক স্বয়ংক্রিয়ভাবে কমবে।</div></section>
@@ -223,7 +224,13 @@ tr{break-inside:avoid;page-break-inside:avoid}
 <div class="field"><label>ক্রয় মূল্য (৳)</label><input id="bCost" type="text" inputmode="decimal" autocomplete="off" placeholder="ঐচ্ছিক"></div>
 <div class="field"><label>স্টকে পরিমাণ</label><input id="bStock" type="text" inputmode="numeric" autocomplete="off" value="০"></div>
 </div><div class="modal-actions"><button class="cancel" onclick="closeBookModal()">বাতিল</button><button class="save" onclick="saveBook()">সংরক্ষণ</button></div></div></div>
-<div class="modal" id="customerModal"><div class="modal-box"><div class="modal-head"><h3 id="customerModalTitle">নতুন কাস্টমার যোগ করুন</h3><button class="close" onclick="closeCustomerModal()">×</button></div><div class="form-grid"><div class="field full"><label>কাস্টমারের নাম *</label><input id="cName" placeholder="নাম"></div><div class="field"><label>মোবাইল নম্বর</label><input id="cPhone" placeholder="মোবাইল"></div><div class="field"><label>ঠিকানা</label><input id="cAddress" placeholder="ঠিকানা"></div><div class="field full"><label>পূর্বের বাকি (৳)</label><input id="cOpenDue" type="text" inputmode="decimal" autocomplete="off" placeholder="০"><div class="hint">আগের খাতা বা হিসাবের যে টাকা বাকি আছে তা এখানে লিখুন। বিক্রয়ের সময় এটা রশিদে “আগের বাকি” হয়ে সর্বমোটের সাথে যোগ হবে।</div><div class="hint" id="cDueNow" style="font-weight:700"></div></div></div><div class="modal-actions"><button class="cancel" onclick="closeCustomerModal()">বাতিল</button><button class="save" onclick="saveCustomer()">সংরক্ষণ ও নির্বাচন</button></div></div></div><div class="modal" id="syncModal"><div class="modal-box"><div class="modal-head"><h3>☁ গুগল শিট সিঙ্ক</h3><button class="close" onclick="closeSyncModal()">×</button></div>
+<div class="modal" id="customerModal"><div class="modal-box"><div class="modal-head"><h3 id="customerModalTitle">নতুন কাস্টমার যোগ করুন</h3><button class="close" onclick="closeCustomerModal()">×</button></div><div class="form-grid"><div class="field full"><label>কাস্টমারের নাম *</label><input id="cName" placeholder="নাম"></div><div class="field"><label>মোবাইল নম্বর</label><input id="cPhone" placeholder="মোবাইল"></div><div class="field"><label>ঠিকানা</label><input id="cAddress" placeholder="ঠিকানা"></div><div class="field full"><label>পূর্বের বাকি (৳)</label><input id="cOpenDue" type="text" inputmode="decimal" autocomplete="off" placeholder="০"><div class="hint">আগের খাতা বা হিসাবের যে টাকা বাকি আছে তা এখানে লিখুন। বিক্রয়ের সময় এটা রশিদে “আগের বাকি” হয়ে সর্বমোটের সাথে যোগ হবে।</div><div class="hint" id="cDueNow" style="font-weight:700"></div></div></div><div class="modal-actions"><button class="cancel" onclick="closeCustomerModal()">বাতিল</button><button class="save" onclick="saveCustomer()">সংরক্ষণ ও নির্বাচন</button></div></div></div><div class="modal" id="dueModal"><div class="modal-box"><div class="modal-head"><h3 id="dueTitle">💸 বাকির হিসাব</h3><button class="close" onclick="closeModalById('dueModal')">×</button></div>
+<div class="sub" id="dueNow" style="margin-bottom:10px"></div>
+<div class="seg"><button id="dmAdd" onclick="dueSetMode('add')">＋ বাকি যোগ</button><button id="dmCol" onclick="dueSetMode('col')">✓ বাকি আদায়</button></div>
+<div class="field"><label id="dAmtLabel">যে বাকি যোগ করবেন (৳)</label><input id="dAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="টাকার পরিমাণ"></div>
+<div class="hint">“বাকি যোগ”: আগের খাতার যে টাকা এখনো ওঠানো হয়নি তা যোগ হবে। “বাকি আদায়”: কাস্টমার পুরোনো বাকি থেকে যা দিলেন তা কমে যাবে।</div>
+<div class="modal-actions"><button class="cancel" onclick="closeModalById('dueModal')">বাতিল</button><button class="save" id="dueSave" onclick="saveDue()">বাকি যোগ করুন</button></div></div></div>
+<div class="modal" id="syncModal"><div class="modal-box"><div class="modal-head"><h3>☁ গুগল শিট সিঙ্ক</h3><button class="close" onclick="closeSyncModal()">×</button></div>
 <div class="form-grid"><div class="field full"><label>ওয়েব অ্যাপ লিংক (Apps Script)</label><input id="syncUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
 <div class="field full"><label>গোপন কী</label><input id="syncKey" type="password" placeholder="শিটের কোডে যে কী দিয়েছেন" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
 <label class="check"><input type="checkbox" onchange="document.getElementById('syncKey').type=this.checked?'text':'password'"> কী দেখান</label>
@@ -314,7 +321,7 @@ let editingCustomerId=null;
 function openCustomerModal(){editingCustomerId=null;document.getElementById('customerModalTitle').textContent='নতুন কাস্টমার যোগ করুন';['cName','cPhone','cAddress','cOpenDue'].forEach(id=>document.getElementById(id).value='');document.getElementById('cDueNow').textContent='';document.getElementById('customerModal').classList.add('show')}
 function closeCustomerModal(){document.getElementById('customerModal').classList.remove('show')}
 function saveCustomer(){let name=document.getElementById('cName').value.trim();if(!name){toast('কাস্টমারের নাম লিখুন');return}let obj={name,phone:document.getElementById('cPhone').value.trim(),address:document.getElementById('cAddress').value.trim(),openDue:Math.max(0,toNum(document.getElementById('cOpenDue').value)||0)};let c;if(editingCustomerId){c=customers.find(x=>x.id===editingCustomerId);Object.assign(c,obj);touch(c);toast('কাস্টমারের তথ্য আপডেট হয়েছে')}else{c={id:Date.now(),...obj,updatedAt:Date.now()};customers.push(c);toast('কাস্টমার যোগ হয়েছে')}persist();renderCustomers();renderCustomerList();document.getElementById('customerSelect').value=String(c.id);selectCustomer(String(c.id));closeCustomerModal();editingCustomerId=null}
-function renderCustomerList(){let q=(document.getElementById('customerSearch')?.value||'').trim().toLowerCase();let list=customers.filter(c=>(c.name+' '+(c.phone||'')+' '+(c.address||'')).toLowerCase().includes(q));document.getElementById('customerCount').textContent=fmt(list.length)+' জন কাস্টমার';document.getElementById('customerList').innerHTML=list.map(c=>`<div class="book"><div class="book-title">👤 ${esc(c.name)}${dueTag(c)}</div><div class="book-meta">📞 ${esc(c.phone||'নম্বর নেই')}<br>📍 ${esc(c.address||'ঠিকানা নেই')}</div><div class="book-bottom"><button class="add" onclick="openCustomerForSale(${c.id})">কাস্টমার দেখুন</button><button class="secondary" onclick="editCustomer(${c.id})">✏️ এডিট</button><button class="remove" onclick="deleteCustomer(${c.id})">🗑 মুছুন</button></div></div>`).join('')||'<div class="cart-empty">কাস্টমার পাওয়া যায়নি।</div>'}
+function renderCustomerList(){let q=(document.getElementById('customerSearch')?.value||'').trim().toLowerCase();let list=customers.filter(c=>(c.name+' '+(c.phone||'')+' '+(c.address||'')).toLowerCase().includes(q));document.getElementById('customerCount').textContent=fmt(list.length)+' জন কাস্টমার';document.getElementById('customerList').innerHTML=list.map(c=>`<div class="book"><div class="book-title">👤 ${esc(c.name)}${dueTag(c)}</div><div class="book-meta">📞 ${esc(c.phone||'নম্বর নেই')}<br>📍 ${esc(c.address||'ঠিকানা নেই')}</div><div class="book-bottom"><button class="add" onclick="openCustomerForSale(${c.id})">কাস্টমার দেখুন</button><button class="secondary" onclick="openDueModal(${c.id})">💸 বাকি</button><button class="secondary" onclick="editCustomer(${c.id})">✏️ এডিট</button><button class="remove" onclick="deleteCustomer(${c.id})">🗑 মুছুন</button></div></div>`).join('')||'<div class="cart-empty">কাস্টমার পাওয়া যায়নি।</div>'}
 function openCustomerForSale(id){let c=customers.find(x=>x.id===id);if(!c)return;let saleTab=document.querySelector('.tab[onclick*="switchTab(\'sale\'"]');switchTab('sale',saleTab);document.getElementById('customerSelect').value=String(id);selectCustomer(String(id));document.getElementById('search').value='';renderBooks();toast('কাস্টমার নির্বাচিত—এখন কিতাব যোগ করুন')}
 function editCustomer(id){let c=customers.find(x=>x.id===id);if(!c)return;editingCustomerId=id;document.getElementById('customerModalTitle').textContent='কাস্টমারের তথ্য সম্পাদনা';document.getElementById('cName').value=c.name;document.getElementById('cPhone').value=c.phone||'';document.getElementById('cAddress').value=c.address||'';document.getElementById('cOpenDue').value=c.openDue?bn(c.openDue):'';document.getElementById('cDueNow').textContent='বর্তমান মোট বাকি (নতুন বিক্রয়সহ): '+money(custDue(c));document.getElementById('customerModal').classList.add('show')}
 function selectCustomer(id){let c=customers.find(x=>String(x.id)===String(id));document.getElementById('customer').value=c?.name||'';document.getElementById('phone').value=c?.phone||'';document.getElementById('address').value=c?.address||'';renderCart()}
@@ -412,12 +419,22 @@ el.innerHTML=`<div class="stats"><div class="stat"><span class="icon">📚</span
 function cprice(c){return c.price!=null?c.price:books.find(b=>b.id===c.id).price}
 function setPrice(id,v){let c=cart.find(x=>x.id===id),b=books.find(x=>x.id===id);if(!c||!b)return;c.price=String(v).trim()===''?b.price:Math.max(0,toNum(v));renderCart()}
 function sameCust(a,b){if(a.cid!=null&&b.cid!=null)return String(a.cid)===String(b.cid);let pa=en(a.phone||'').trim(),pb=en(b.phone||'').trim();if(pa&&pb)return pa===pb;let na=(a.customer||'').trim(),nb=(b.customer||'').trim();return !!na&&na===nb}
-function totalDue(){return Math.max(0,sumBy(customers,c=>c.openDue||0)+sumBy(sales,s=>s.due||0))}
-function custOpen(ref){let c=customers.find(c=>sameCust(ref,{cid:c.id,customer:c.name,phone:c.phone}));return c?(c.openDue||0):0}
+function totalDue(){return Math.max(0,sumBy(customers,cOpen)+sumBy(sales,s=>s.due||0))}
+function cOpen(c){return (c.openDue||0)-(c.collected||0)}
+function custOpen(ref){let c=customers.find(c=>sameCust(ref,{cid:c.id,customer:c.name,phone:c.phone}));return c?cOpen(c):0}
 function prevDue(ref){return Math.max(0,custOpen(ref)+sumBy(sales.filter(x=>x.id!==ref.id&&(!ref.date||String(x.date)<String(ref.date)||(String(x.date)===String(ref.date)&&x.id<ref.id))&&sameCust(x,ref)),x=>x.due||0))}
-function custDue(c){return Math.max(0,(c.openDue||0)+sumBy(sales.filter(s=>sameCust(s,{cid:c.id,customer:c.name,phone:c.phone})),s=>s.due||0))}
+function custDue(c){return Math.max(0,cOpen(c)+sumBy(sales.filter(s=>sameCust(s,{cid:c.id,customer:c.name,phone:c.phone})),s=>s.due||0))}
 function dueTag(c){let d=custDue(c);return d>0?`<span style="display:block;font-size:13px;font-weight:700;color:#d6456b;margin-top:3px">💸 পূর্বের বাকি: ${money(d)}</span>`:`<span style="display:block;font-size:12px;color:#0e7560;margin-top:3px">✓ বাকি নেই</span>`}
 function curCustRef(){let sv=document.getElementById('customerSelect').value,c=customers.find(x=>String(x.id)===sv);return{cid:c?c.id:null,customer:document.getElementById('customer').value,phone:document.getElementById('phone').value}}
+
+/* ===== পুরাতন কাস্টমারের বাকি যোগ / আদায় ===== */
+let dueCid=null,dueMode='add';
+function openDueModal(id){let c=customers.find(x=>String(x.id)===String(id));if(!c){toast('আগে একজন কাস্টমার নির্বাচন করুন');return}dueCid=c.id;dueMode='add';$('dAmt').value='';dueRender();showModal('dueModal')}
+function dueSetMode(m){dueMode=m;dueRender()}
+function dueRender(){let c=customers.find(x=>x.id===dueCid);if(!c)return;$('dueTitle').textContent='💸 '+c.name+' — বাকির হিসাব';$('dueNow').innerHTML='বর্তমান মোট বাকি: <b>'+money(custDue(c))+'</b>';$('dmAdd').classList.toggle('on',dueMode==='add');$('dmCol').classList.toggle('on',dueMode==='col');$('dAmtLabel').textContent=dueMode==='add'?'যে বাকি যোগ করবেন (৳)':'যে টাকা আদায় হয়েছে (৳)';$('dueSave').textContent=dueMode==='add'?'বাকি যোগ করুন':'আদায় সংরক্ষণ'}
+function saveDue(){let c=customers.find(x=>x.id===dueCid);if(!c)return;let amt=toNum($('dAmt').value);if(!(amt>0)){toast('টাকার পরিমাণ লিখুন');return}
+if(dueMode==='add')c.openDue=(c.openDue||0)+amt;else{if(amt>custDue(c)+0.0001){toast('আদায় বাকির চেয়ে বেশি হতে পারে না');return}c.collected=(c.collected||0)+amt}
+touch(c);persist();closeModalById('dueModal');renderCustomers();renderCustomerList();renderCart();toast(dueMode==='add'?'বাকি যোগ হয়েছে':'বাকি আদায় সংরক্ষণ হয়েছে')}
 
 /* ===== গুগল শিট সিঙ্ক ===== */
 const URL_RE=/^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+\/|macros\/)s\/[^\/]+\/exec$/;
